@@ -3,177 +3,334 @@
   "type": "device",
   "name": "Tanlib Niort",
   "description": {
-    "en": "Réseau de Niort",
-    "fr": "Intégration Tanlib Niort pour Gladys Assistant.",
-    "de": "Tanlib Niort-Integration für Gladys Assistant.",
-    "es": "Integración de Tanlib Niort para Gladys Assistant."
+    "en": "Tanlib Niort bike stations: live bikes and free docks",
+    "fr": "Stations vélos Tanlib Niort : vélos et bornes libres en direct",
+    "de": "Tanlib-Niort-Radstationen: freie Räder und Plätze live",
+    "es": "Estaciones de bicis Tanlib Niort: bicis y anclajes libres"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-tanlib-niort:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-tanlib-niort/main/cover.png",
   "categories": ["transport"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Reads the public Tanlib self-service bike feed (Niort): no account, no API key. Run a scan to add the stations you want.",
+        "fr": "Lit le flux public des vélos en libre-service Tanlib (Niort) : pas de compte, pas de clé d'API. Lancez une recherche pour ajouter les stations voulues.",
+        "de": "Liest den öffentlichen Feed der Tanlib-Leihräder (Niort): kein Konto, kein API-Schlüssel. Starten Sie eine Suche, um Stationen hinzuzufügen.",
+        "es": "Lee el feed público de bicis compartidas de Tanlib (Niort): sin cuenta ni clave de API. Inicie una búsqueda para añadir estaciones."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://transport.data.gouv.fr/datasets/stations-velos-en-libre-service-tanlib-flux-en-temps-reel",
+          "label": {
+            "en": "Tanlib open data",
+            "fr": "Données ouvertes Tanlib",
+            "de": "Offene Daten Tanlib",
+            "es": "Datos abiertos Tanlib"
+          }
         }
-      ]
-    },
-    {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often stations are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des stations, en secondes (une minute minimum).",
+        "de": "Wie oft die Stationen gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las estaciones, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 120,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "low_bikes_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low bikes threshold",
+        "fr": "Seuil de vélos bas",
+        "de": "Schwelle für wenige Räder",
+        "es": "Umbral de pocas bicis"
+      },
+      "description": {
+        "en": "The “Few bikes left” trigger fires when a station drops to this number of bikes or fewer.",
+        "fr": "Le déclencheur « Peu de vélos » part quand une station descend à ce nombre de vélos ou moins.",
+        "de": "Der Auslöser „Wenige Räder“ feuert, wenn eine Station auf diese Anzahl oder weniger fällt.",
+        "es": "El disparador «Pocas bicis» se activa cuando una estación baja a este número o menos."
+      },
+      "placeholder": {
+        "en": "e.g. 2",
+        "fr": "ex. 2",
+        "de": "z. B. 2",
+        "es": "p. ej. 2"
+      },
+      "required": false,
+      "default": 2,
+      "min": 0,
+      "max": 50
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Tanlib feed",
+        "fr": "Tester le flux Tanlib",
+        "de": "Tanlib-Feed testen",
+        "es": "Probar el feed de Tanlib"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "bikes_low",
+      "label": {
+        "en": "Few bikes left at a station",
+        "fr": "Peu de vélos dans une station",
+        "de": "Wenige Räder an einer Station",
+        "es": "Pocas bicis en una estación"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A station dropped to the low bikes threshold or below.",
+        "fr": "Une station est descendue au seuil de vélos bas ou en dessous.",
+        "de": "Eine Station ist auf die Schwelle für wenige Räder oder darunter gefallen.",
+        "es": "Una estación bajó al umbral de pocas bicis o menos."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          },
+          "required": false
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "station",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Station name",
+            "fr": "Nom de la station",
+            "de": "Stationsname",
+            "es": "Nombre de la estación"
+          }
+        },
+        {
+          "key": "bikes",
+          "type": "number",
+          "label": {
+            "en": "Bikes available",
+            "fr": "Vélos disponibles",
+            "de": "Verfügbare Räder",
+            "es": "Bicis disponibles"
+          }
+        },
+        {
+          "key": "docks",
+          "type": "number",
+          "label": {
+            "en": "Free docks",
+            "fr": "Bornes libres",
+            "de": "Freie Plätze",
+            "es": "Anclajes libres"
+          }
+        }
+      ]
+    },
+    {
+      "key": "station_full",
+      "label": {
+        "en": "Station full",
+        "fr": "Station pleine",
+        "de": "Station voll",
+        "es": "Estación llena"
+      },
+      "description": {
+        "en": "A station has no free dock left to return a bike.",
+        "fr": "Une station n'a plus de borne libre pour rendre un vélo.",
+        "de": "An einer Station ist kein freier Platz zum Zurückgeben mehr.",
+        "es": "Una estación no tiene anclajes libres para devolver una bici."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          },
+          "required": false
+        }
+      ],
+      "variables": [
+        {
+          "key": "station",
+          "type": "string",
+          "label": {
+            "en": "Station name",
+            "fr": "Nom de la station",
+            "de": "Stationsname",
+            "es": "Nombre de la estación"
+          }
+        },
+        {
+          "key": "bikes",
+          "type": "number",
+          "label": {
+            "en": "Bikes available",
+            "fr": "Vélos disponibles",
+            "de": "Verfügbare Räder",
+            "es": "Bicis disponibles"
+          }
+        },
+        {
+          "key": "docks",
+          "type": "number",
+          "label": {
+            "en": "Free docks",
+            "fr": "Bornes libres",
+            "de": "Freie Plätze",
+            "es": "Anclajes libres"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_station_availability",
+      "label": {
+        "en": "Get a station's availability",
+        "fr": "Lire la disponibilité d'une station",
+        "de": "Verfügbarkeit einer Station abrufen",
+        "es": "Leer la disponibilidad de una estación"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Reads the bikes and free docks of a station right now.",
+        "fr": "Lit les vélos et bornes libres d'une station à l'instant.",
+        "de": "Liest die Räder und freien Plätze einer Station jetzt.",
+        "es": "Lee las bicis y anclajes libres de una estación ahora."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Station name",
+            "fr": "Nom de la station",
+            "de": "Stationsname",
+            "es": "Nombre de la estación"
+          }
+        },
+        {
+          "key": "bikes",
+          "type": "number",
+          "label": {
+            "en": "Bikes available",
+            "fr": "Vélos disponibles",
+            "de": "Verfügbare Räder",
+            "es": "Bicis disponibles"
+          }
+        },
+        {
+          "key": "docks",
+          "type": "number",
+          "label": {
+            "en": "Free docks",
+            "fr": "Bornes libres",
+            "de": "Freie Plätze",
+            "es": "Anclajes libres"
+          }
+        },
+        {
+          "key": "renting",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Station open",
+            "fr": "Station ouverte",
+            "de": "Station geöffnet",
+            "es": "Estación abierta"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "station_status",
+      "label": {
+        "en": "Tanlib bike stations",
+        "fr": "Vélos Tanlib",
+        "de": "Tanlib-Leihräder",
+        "es": "Bicis Tanlib"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Bikes and free docks of a station, and the state of the network.",
+        "fr": "Vélos et bornes libres d'une station, et état du réseau.",
+        "de": "Räder und freie Plätze einer Station sowie der Netzzustand.",
+        "es": "Bicis y anclajes libres de una estación y estado de la red."
+      },
+      "icon": "bike",
+      "action_timeout_seconds": 15,
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Station",
+            "fr": "Station",
+            "de": "Station",
+            "es": "Estación"
+          },
+          "required": false
+        }
+      ]
     }
-  ]
+  ],
+  "countries": ["FR"]
 }
