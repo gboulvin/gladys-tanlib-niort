@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Tanlib Niort integration, created from the Gladys JavaScript template.
+- First version of the Tanlib Niort integration: the public Tanlib (Niort) self-service bike feed, cloud only, France only.
+- One device per bike station, with the available bikes and the free docks.
+- Scene triggers `bikes_low` and `station_full`, scene action `get_station_availability`, dashboard widget `station_status`, and a "Test the Tanlib feed" button.
+- Manifest texts and documentation in English, French, German and Spanish.
+
+### Changed
+
+- Updated the SDK `@gladysassistant/integration-sdk`: 0.16.1 is already the latest version.
+
+### Removed
+
+- The template's demo devices (weather station, plug, light, switch, motion sensor, camera), its Open-Meteo driver and its demo scene, action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-tanlib-niort/commits/main
