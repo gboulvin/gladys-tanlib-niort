@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
 ### Added
 
 - First version of the Tanlib Niort integration: the public Tanlib (Niort) self-service bike feed, cloud only, France only.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices (weather station, plug, light, switch, motion sensor, camera), its Open-Meteo driver and its demo scene, action and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-tanlib-niort/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-tanlib-niort/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-tanlib-niort/releases/tag/v1.1.0
